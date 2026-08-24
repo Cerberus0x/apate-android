@@ -1,0 +1,26 @@
+.DS_Store
+**/.DS_Store
+
+# Internal research, QA evidence, and generated release artifacts.
+/work/
+/outputs/
+
+# IDE and local Android state.
+.idea/
+*.iml
+**/local.properties
+**/.kotlin/
+
+# Android signing secrets. Release signing is injected through environment variables.
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+signing.properties
+key.properties
+
+# Temporary files.
+*.tmp
+*.log
+
