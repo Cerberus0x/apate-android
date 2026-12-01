@@ -5,6 +5,9 @@
 /work/
 /outputs/
 
+# The product website has its own Git repository.
+/website/
+
 # IDE and local Android state.
 .idea/
 *.iml

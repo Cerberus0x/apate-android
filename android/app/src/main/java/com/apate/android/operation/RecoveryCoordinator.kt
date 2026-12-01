@@ -1,6 +1,7 @@
 package com.apate.android.operation
 
 import android.net.Uri
+import androidx.core.net.toUri
 import com.apate.android.core.BuiltInMask
 import com.apate.android.core.InvalidLegacyFormat
 import com.apate.android.core.InvalidMaskLength
@@ -42,7 +43,7 @@ class RecoveryCoordinator(
             }
         }
         val permissionLost = try {
-            gateway.probeInPlace(Uri.parse(record.uri)) !is com.apate.android.storage.AccessCapability.IN_PLACE_READY
+            gateway.probeInPlace(record.uri.toUri()) !is com.apate.android.storage.AccessCapability.IN_PLACE_READY
         } catch (_: Exception) {
             true
         }
@@ -63,7 +64,7 @@ class RecoveryCoordinator(
     }
 
     private fun committedContentIsValid(record: OperationJournal): Boolean = try {
-        gateway.openReader(Uri.parse(record.uri)).use { reader ->
+        gateway.openReader(record.uri.toUri()).use { reader ->
             when (record.kind) {
                 OperationKind.REVEAL -> {
                     if (reader.size != record.originalLength) return@use false
@@ -126,7 +127,7 @@ class RecoveryCoordinator(
         action: RecoveryAction,
         onProgress: (OperationProgress) -> Unit,
     ): OperationResult {
-        val uri = Uri.parse(record.uri)
+        val uri = record.uri.toUri()
         return when (RecoveryPhaseRules.branchFor(record.phase)) {
             RecoveryBranch.DELETE_PREPARED -> {
                 journal.delete()
@@ -350,7 +351,7 @@ class RecoveryCoordinator(
     private fun recoveryMaskReference(record: OperationJournal): MaskReference {
         if (record.maskKind == "CUSTOM") {
             val customUri = record.customMaskUri ?: mismatch()
-            val document = gateway.query(Uri.parse(customUri))
+            val document = gateway.query(customUri.toUri())
             return MaskReference.Custom(document)
         }
         val kind = try {

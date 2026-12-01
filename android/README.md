@@ -4,12 +4,14 @@
 
 ## 本地构建
 
+需要 JDK 17 和 Android SDK Platform 36。将 `JAVA_HOME` 指向 JDK 17，并设置 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT`。首次运行 Gradle Wrapper 会下载 Gradle 和项目依赖。
+
 ```bash
 cd android
-# Before invoking Gradle, set JAVA_HOME to a JDK 17 installation and set
-# either ANDROID_HOME or ANDROID_SDK_ROOT to the Android SDK installation.
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
 ```
+
+Debug APK 位于 `app/build/outputs/apk/debug/app-debug.apk`。上述命令会编译设备测试 APK，执行设备测试需使用模拟器。
 
 ## 正式发布签名
 
@@ -38,7 +40,7 @@ cd android
 - 8 个由 Android Debug 应用经 API 36 模拟器和系统 SAF 实际生成的输出，均经官方 Windows Apate v1.4.2 Reveal 还原到预期 original；`08-nested-layer2` 的两次 Reveal 均逐字节匹配。
 - 外部提供的真实视频伪装样本已在 Android 端还原，并与预期大小和 SHA-256 一致。
 
-清理后的 Windows Reveal 返回结果、逐 case 哈希和比对记录见 `../outputs/windows-v1.4.2-reveal-results/`；完整收官说明见 `../outputs/Apate-Android-v1-step15-core-closure-report.md`。上述证据覆盖已测试版本、case 和运行路径，不构成对所有 Windows 版本、输入或运行环境的绝对保证。
+运行本地构建一节中的单元测试，可用仓库内的[固定测试样例及哈希清单](app/src/test/resources/golden/windows-v1.4.2/manifest.json)重复执行 Windows v1.4.2 的逐字节兼容检查。兼容结论限于已测试的版本、case 和运行路径。
 
 ## 私有恢复 journal 升级边界
 
